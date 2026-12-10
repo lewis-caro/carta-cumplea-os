@@ -69,6 +69,105 @@
       position: relative;
     }
 
+    /* Marco tipo Polaroid con lirios y filigrana dorada */
+    .polaroid-section {
+      position: relative;
+      margin: 2rem auto 2.25rem;
+      max-width: 280px;
+      padding: 12px 12px 38px;
+      background: #ffffff;
+      border-radius: 4px;
+      border: 1px solid rgba(201, 162, 77, 0.45);
+      box-shadow: 0 14px 30px rgba(45, 27, 78, 0.14), 0 2px 6px rgba(0, 0, 0, 0.06);
+      transform: rotate(-1.5deg);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .polaroid-section:hover {
+      transform: rotate(0deg) translateY(-3px);
+      box-shadow: 0 18px 36px rgba(45, 27, 78, 0.18);
+    }
+
+    .polaroid-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: linear-gradient(135deg, #f3ecfa 0%, #e6d7f5 100%);
+      overflow: hidden;
+      border: 1px solid rgba(107, 44, 145, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .polaroid-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .polaroid-placeholder {
+      text-align: center;
+      padding: 1rem;
+      color: #6b2c91;
+      font-size: 0.9rem;
+    }
+
+    .polaroid-caption {
+      margin-top: 12px;
+      text-align: center;
+      font-family: 'Great Vibes', 'Playfair Display', cursive, serif;
+      font-size: 1.45rem;
+      color: #3d1d5c;
+      letter-spacing: 0.01em;
+    }
+
+    .polaroid-lily-badge {
+      position: absolute;
+      width: 54px;
+      height: 54px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .polaroid-lily-badge.top-right {
+      top: -18px;
+      right: -18px;
+    }
+
+    .polaroid-lily-badge.bottom-left {
+      bottom: -14px;
+      left: -18px;
+      transform: rotate(180deg);
+    }
+
+    .photo-upload-box {
+      background: #f8f5fc;
+      border: 1.5px dashed #b998db;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .photo-upload-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .btn-upload-photo {
+      background: #6b2c91;
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
     /* ==========================================================================
        2. LIENZO DE PARTÍCULAS (Pétalos de lirio y destellos sutiles)
        ========================================================================== */
@@ -671,6 +770,135 @@
         transition-duration: 0.01ms !important;
       }
     }
+    /* Marco tipo Polaroid con lirios y detalles dorados */
+    .polaroid-section {
+      position: relative;
+      margin: 28px auto 30px;
+      max-width: 280px;
+      padding: 12px 12px 38px;
+      background: #ffffff;
+      border-radius: 4px;
+      border: 1px solid rgba(201, 162, 77, 0.5);
+      box-shadow: 0 14px 30px rgba(45, 27, 78, 0.15), 0 3px 8px rgba(0, 0, 0, 0.06);
+      transform: rotate(-1.5deg);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .polaroid-section:hover {
+      transform: rotate(0deg) translateY(-3px);
+      box-shadow: 0 18px 36px rgba(45, 27, 78, 0.2);
+    }
+
+    .polaroid-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: linear-gradient(135deg, #f3ecfa 0%, #e4d4f5 100%);
+      overflow: hidden;
+      border: 1px solid rgba(107, 44, 145, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .polaroid-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .polaroid-placeholder {
+      text-align: center;
+      padding: 14px;
+      color: var(--purple-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.85rem;
+      line-height: 1.45;
+    }
+
+    .polaroid-caption {
+      margin-top: 10px;
+      text-align: center;
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.55rem;
+      color: #3b185c;
+      line-height: 1.1;
+    }
+
+    .polaroid-lily {
+      position: absolute;
+      width: 54px;
+      height: 54px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .polaroid-lily.top-right {
+      top: -18px;
+      right: -18px;
+    }
+
+    .polaroid-lily.bottom-left {
+      bottom: -14px;
+      left: -18px;
+      transform: rotate(180deg);
+    }
+
+    .quote-box {
+      margin: 24px 0;
+      padding: 16px 20px;
+      border-left: 3px solid var(--gold);
+      background: linear-gradient(90deg, rgba(157, 101, 201, 0.08), transparent);
+      font-style: italic;
+      color: #3b1d5e;
+    }
+
+    .signature-block {
+      margin-top: 28px;
+      text-align: right;
+    }
+
+    .signature-name {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.2rem;
+      color: var(--purple-main);
+      line-height: 1.1;
+    }
+
+    .signature-meta {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .replay-row {
+      max-width: 58ch;
+      margin: 28px auto 0;
+      padding-top: 18px;
+      border-top: 1px solid rgba(107, 44, 145, 0.12);
+      display: flex;
+      justify-content: center;
+    }
+
+    .btn-replay {
+      background: transparent;
+      border: 1px solid rgba(107, 44, 145, 0.35);
+      color: var(--purple-main);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .btn-replay:hover {
+      background: var(--purple-main);
+      color: #ffffff;
+    }
   </style>
 </head>
 <body>
@@ -797,7 +1025,7 @@
       <!-- Indicación editorial -->
       <div class="envelope-prompt">
         <p>Toca el sello para abrir tu carta</p>
-        <span>Edición Especial de Cumpleaños</span>
+        <span>Feliz Cumpleaños 28 </span>
       </div>
     </section>
 
@@ -857,14 +1085,15 @@
         <!-- Contenido Textual de la Carta -->
         <div class="letter-content">
           <header class="reveal-item reveal-delay-1">
+            
             <div class="letter-kicker">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
               </svg>
               <span>Feliz Cumpleaños</span>
             </div>
-            <h1 id="display-title" class="letter-title">Para la mujer que ilumina mis días</h1>
-            <p id="display-recipient" class="letter-recipient">Querida Mi Amor,</p>
+            <h1 id="display-title" class="letter-title">Para la mujer más bonita</h1>
+            <p id="display-recipient" class="letter-recipient">Buenos días Mi Amor,</p>
           </header>
 
           <div class="editorial-divider reveal-item reveal-delay-2" aria-hidden="true">
@@ -878,18 +1107,45 @@
 
           <div id="display-body" class="letter-body reveal-item reveal-delay-3">
             <p>
-              Hoy celebro mucho más que un año nuevo en tu vida; celebro la suerte inmensa de caminar a tu lado, de escuchar tu risa y de ver cómo transformas lo cotidiano en algo extraordinario con tu sola presencia.
+              Hoy celebro mucho más que un año nuevo en tu vida; celebro la suerte inmensa de tenerte a mi lado y compartir muchos momentos felices y tristes. A tu lado también he aprendido a amar de una manera más consciente y más tuya: entendiendo lo que necesitas, cuidando los detalles y queriéndote como mereces. Contigo he moldeado mi carácter; antes solía encerrarme, esquivar las conversaciones difíciles o guardar silencio cuando algo dolía, en vez de buscar juntos un camino. Hoy sigo creciendo cada día para estar más presente, hablar con el corazón y construir soluciones juntos.
             </p>
+            <!-- Marco Polaroid con foto fija -->
+            <figure class="polaroid-section">
+              <svg class="polaroid-lily top-right" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <path d="M32 6C36 18 46 24 58 24C46 28 40 38 40 50C34 38 24 34 12 34C24 28 28 18 32 6Z" fill="#9D65C9" fill-opacity="0.9" />
+                <path d="M32 14C34 22 40 26 48 26C40 29 36 35 36 43C32 35 26 32 18 32C26 28 29 22 32 14Z" fill="#E6D5F7" />
+                <circle cx="33" cy="29" r="3" fill="#C9A24D" />
+              </svg>
+
+              <div class="polaroid-frame">
+                <img
+                  src="foto/AmorMio.jpg"
+                  alt="Nosotros juntos"
+                  onload="this.nextElementSibling.style.display='none'"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"
+                />
+                <div class="polaroid-placeholder">
+                  Sube tu imagen como <strong>foto.jpg</strong> junto a este archivo para verla aquí.
+                </div>
+              </div>
+
+              <figcaption class="polaroid-caption">Fotito Juntos</figcaption>
+
+              <svg class="polaroid-lily bottom-left" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <path d="M32 6C36 18 46 24 58 24C46 28 40 38 40 50C34 38 24 34 12 34C24 28 28 18 32 6Z" fill="#9D65C9" fill-opacity="0.9" />
+                <circle cx="33" cy="29" r="3" fill="#C9A24D" />
+              </svg>
+            </figure>
             <p>
-              Pensé en los lirios mientras escribía estas líneas porque, al igual que ellos, tienes una elegancia natural que no necesita esfuerzo para destacar, una fuerza serena y una calidez que llena cada espacio que habitas.
+              Pensé en los lirios mientras escribía estas líneas porque, al igual que estas flores, tienes esa hermosura natural que no necesita mucho esfuerzo para destacar, eres inteligente y tierna como a mi me gusta ♡.
             </p>
 
             <blockquote id="display-quote" class="letter-highlight">
-              “Que este nuevo año te regale tantos motivos para sonreír como los que tú me das cada día desde que llegaste a mi vida.”
+              “Que este nuevo año sea más de alegría y poca tristeza, tenemos algo bonito planeado para nuestro futuro y espero con ansias pasar el resto de mi vida a tu lado.”
             </blockquote>
 
             <p>
-              Deseo que todos tus sueños sigan floreciendo con la misma luz con la que tú miras el mundo. Gracias por tu ternura, por tu compañía y por ser mi lugar favorito. Hoy y siempre, estoy aquí para celebrarte y quererte.
+              Deseo que todos tus sueños sigan floreciendo con la misma luz con la que tú miras el mundo. Gracias por tu ternura, por tu compañía y por ser mi lugar favorito. Quizá este año no lo pasemos juntos este día tan especial para ti, pero aun nos quedan muchos años juntos, te extraño un montón y el Cooper también, te amamos y te queremos mucho ♡.
             </p>
           </div>
 
@@ -912,11 +1168,8 @@
         </button>
 
         <button id="btn-open-editor" type="button" class="btn-pill btn-pill-primary">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 20h9" />
-            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
-          </svg>
-          <span>Personalizar carta</span>
+          
+          
         </button>
       </div>
     </article>
