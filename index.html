@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Cumpleaños, Mi Amor — Carta Especial</title>
+
+  <!-- Google Fonts: Tipografía Editorial (Cormorant Garamond) + Lectura Óptima (Plus Jakarta Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS para utilidades responsivas y estructura -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & SISTEMA VISUAL (Paleta Púrpura, Lavanda, Marfil y Oro)
+       ========================================================================== */
+    :root {
+      --bg-lavender: #F6F2FF;
+      --bg-lavender-deep: #EBE2FF;
+      --surface-ivory: #FFFDFB;
+      --surface-ivory-tint: #FAF6FF;
+      --text-plum: #231934;
+      --text-plum-muted: #56476E;
+      --purple-royal: #6D28D9;
+      --purple-deep: #4C1D95;
+      --purple-envelope: #5B21B6;
+      --purple-envelope-dark: #43148A;
+      --purple-envelope-light: #7C3AED;
+      --lilac-soft: #C4B5FD;
+      --gold-champagne: #D4AF37;
+      --gold-light: #F3E5AB;
+      --gold-shadow: #9E7B1C;
+
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-lavender);
+      color: var(--text-plum);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+    }
+
+    /* Fondo atmosférico sutil con degradados radiales */
+    body {
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(196, 181, 253, 0.45) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(109, 40, 217, 0.12) 0%, transparent 50%),
+        linear-gradient(180deg, #F8F5FF 0%, #EFE8FF 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* Marco tipo Polaroid con lirios y filigrana dorada */
+    .polaroid-section {
+      position: relative;
+      margin: 2rem auto 2.25rem;
+      max-width: 280px;
+      padding: 12px 12px 38px;
+      background: #ffffff;
+      border-radius: 4px;
+      border: 1px solid rgba(201, 162, 77, 0.45);
+      box-shadow: 0 14px 30px rgba(45, 27, 78, 0.14), 0 2px 6px rgba(0, 0, 0, 0.06);
+      transform: rotate(-1.5deg);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .polaroid-section:hover {
+      transform: rotate(0deg) translateY(-3px);
+      box-shadow: 0 18px 36px rgba(45, 27, 78, 0.18);
+    }
+
+    .polaroid-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: linear-gradient(135deg, #f3ecfa 0%, #e6d7f5 100%);
+      overflow: hidden;
+      border: 1px solid rgba(107, 44, 145, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .polaroid-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .polaroid-placeholder {
+      text-align: center;
+      padding: 1rem;
+      color: #6b2c91;
+      font-size: 0.9rem;
+    }
+
+    .polaroid-caption {
+      margin-top: 12px;
+      text-align: center;
+      font-family: 'Great Vibes', 'Playfair Display', cursive, serif;
+      font-size: 1.45rem;
+      color: #3d1d5c;
+      letter-spacing: 0.01em;
+    }
+
+    .polaroid-lily-badge {
+      position: absolute;
+      width: 54px;
+      height: 54px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .polaroid-lily-badge.top-right {
+      top: -18px;
+      right: -18px;
+    }
+
+    .polaroid-lily-badge.bottom-left {
+      bottom: -14px;
+      left: -18px;
+      transform: rotate(180deg);
+    }
+
+    .photo-upload-box {
+      background: #f8f5fc;
+      border: 1.5px dashed #b998db;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .photo-upload-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .btn-upload-photo {
+      background: #6b2c91;
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       2. LIENZO DE PARTÍCULAS (Pétalos de lirio y destellos sutiles)
+       ========================================================================== */
+    #petals-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* ==========================================================================
+       3. ESCENARIO DEL SOBRE INTERACTIVO (ESTADO INICIAL)
+       ========================================================================== */
+    .stage-wrapper {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem 1rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    .envelope-scene {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: opacity 0.7s var(--ease-editorial), transform 0.8s var(--ease-editorial);
+    }
+
+    .envelope-scene.is-hidden {
+      opacity: 0;
+      transform: translateY(24px) scale(0.96);
+      pointer-events: none;
+      position: absolute;
+    }
+
+    /* Ilustraciones botánicas de lirios enmarcando el sobre */
+    .envelope-botanical-top {
+      width: 180px;
+      height: auto;
+      margin-bottom: -22px;
+      z-index: 2;
+      filter: drop-shadow(0 6px 12px rgba(76, 29, 149, 0.12));
+      animation: floatGentle 6s ease-in-out infinite;
+    }
+
+    /* Contenedor 3D del sobre */
+    .envelope-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10.5;
+      background: linear-gradient(145deg, var(--purple-envelope) 0%, var(--purple-envelope-dark) 100%);
+      border-radius: 18px;
+      box-shadow:
+        0 25px 50px -12px rgba(76, 29, 149, 0.32),
+        0 8px 20px -6px rgba(35, 25, 52, 0.18),
+        inset 0 1px 1px rgba(255, 255, 255, 0.25);
+      perspective: 1200px;
+      cursor: pointer;
+      transition: transform 0.45s var(--ease-editorial), box-shadow 0.45s var(--ease-editorial);
+      z-index: 3;
+    }
+
+    .envelope-box:hover {
+      transform: translateY(-4px);
+      box-shadow:
+        0 32px 60px -12px rgba(76, 29, 149, 0.38),
+        0 12px 24px -6px rgba(35, 25, 52, 0.22),
+        inset 0 1px 1px rgba(255, 255, 255, 0.3);
+    }
+
+    /* Textura sutil de papel fino en el sobre */
+    .envelope-texture {
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      opacity: 0.08;
+      background-image: radial-gradient(#ffffff 0.75px, transparent 0.75px);
+      background-size: 12px 12px;
+      pointer-events: none;
+    }
+
+    /* Tarjeta interior que asoma al abrir */
+    .envelope-peek-card {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      bottom: 8%;
+      height: 82%;
+      background: var(--surface-ivory);
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 1.25rem;
+      transition: transform 0.85s var(--ease-editorial) 0.25s;
+      z-index: 2;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+    }
+
+    .envelope-peek-card span {
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: var(--purple-royal);
+      font-size: 1.15rem;
+      letter-spacing: 0.02em;
+    }
+
+    /* Solapas laterales e inferior del sobre (SVG geométrico limpio) */
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* Solapa superior animada */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 62%;
+      transform-origin: top center;
+      transition: transform 0.8s var(--ease-editorial), z-index 0.2s linear 0.35s;
+      z-index: 5;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 10px rgba(26, 9, 54, 0.28));
+    }
+
+    /* Estado de apertura del sobre */
+    .envelope-box.is-opening .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .envelope-box.is-opening .envelope-peek-card {
+      transform: translateY(-48%);
+    }
+
+    .envelope-box.is-opening .wax-seal-btn {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.75);
+      pointer-events: none;
+    }
+
+    /* Sello de Lacre Dorado/Lila con Lirio */
+    .wax-seal-btn {
+      position: absolute;
+      top: 54%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 82px;
+      height: 82px;
+      border-radius: 9999px;
+      border: none;
+      background: radial-gradient(circle at 32% 30%, #F5E6B3 0%, #D4AF37 52%, #A6821E 100%);
+      box-shadow:
+        0 10px 25px rgba(28, 12, 56, 0.45),
+        inset 0 2px 4px rgba(255, 255, 255, 0.65),
+        inset 0 -3px 6px rgba(115, 84, 12, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 6;
+      transition: transform 0.35s var(--ease-spring), opacity 0.4s ease, box-shadow 0.35s ease;
+      animation: sealPulse 2.8s infinite ease-in-out;
+    }
+
+    .wax-seal-btn::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(120, 88, 14, 0.45);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.5);
+    }
+
+    .wax-seal-btn:hover {
+      animation: none;
+      transform: translate(-50%, -50%) scale(1.08);
+      box-shadow:
+        0 14px 30px rgba(28, 12, 56, 0.55),
+        0 0 22px rgba(212, 175, 55, 0.55),
+        inset 0 2px 4px rgba(255, 255, 255, 0.8);
+    }
+
+    .wax-seal-btn:focus-visible {
+      outline: 3px solid var(--lilac-soft);
+      outline-offset: 4px;
+    }
+
+    .envelope-prompt {
+      margin-top: 1.5rem;
+      text-align: center;
+      transition: opacity 0.4s ease;
+    }
+
+    .envelope-prompt p {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-style: italic;
+      color: var(--purple-deep);
+      margin: 0;
+      letter-spacing: 0.01em;
+    }
+
+    .envelope-prompt span {
+      display: inline-block;
+      margin-top: 0.35rem;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-plum-muted);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       4. CARTA ABIERTA (PAPELERÍA EDITORIAL DE ALTA LEGIBILIDAD)
+       ========================================================================== */
+    .letter-container {
+      width: 100%;
+      max-width: 680px;
+      margin: 1rem auto 2.5rem;
+      opacity: 0;
+      transform: translateY(36px) scale(0.98);
+      pointer-events: none;
+      transition: opacity 0.85s var(--ease-editorial), transform 0.85s var(--ease-editorial);
+      display: none;
+      z-index: 15;
+    }
+
+    .letter-container.is-visible {
+      display: block;
+    }
+
+    .letter-container.is-active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .stationery-card {
+      position: relative;
+      background-color: var(--surface-ivory);
+      background-image:
+        radial-gradient(circle at 100% 0%, rgba(196, 181, 253, 0.14) 0%, transparent 38%),
+        radial-gradient(circle at 0% 100%, rgba(212, 175, 55, 0.09) 0%, transparent 40%);
+      border-radius: 24px;
+      padding: 2.75rem 1.75rem;
+      box-shadow:
+        0 24px 60px -15px rgba(76, 29, 149, 0.16),
+        0 4px 16px -4px rgba(35, 25, 52, 0.06);
+      border: 1px solid rgba(196, 181, 253, 0.55);
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      .stationery-card {
+        padding: 4rem 3.75rem;
+      }
+    }
+
+    /* Marco interior dorado muy sutil */
+    .stationery-inner-frame {
+      position: absolute;
+      inset: 12px;
+      border-radius: 16px;
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      pointer-events: none;
+    }
+
+    /* Ilustraciones botánicas en las esquinas de la carta */
+    .corner-lily-top-right {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 145px;
+      height: auto;
+      opacity: 0.88;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .corner-lily-bottom-left {
+      position: absolute;
+      bottom: -8px;
+      left: -8px;
+      width: 135px;
+      height: auto;
+      opacity: 0.82;
+      pointer-events: none;
+      z-index: 1;
+      transform: rotate(180deg);
+    }
+
+    @media (min-width: 640px) {
+      .corner-lily-top-right {
+        width: 185px;
+      }
+      .corner-lily-bottom-left {
+        width: 170px;
+      }
+    }
+
+    /* Jerarquía Tipográfica del Contenido de la Carta */
+    .letter-content {
+      position: relative;
+      z-index: 2;
+      max-width: 58ch; /* Medida óptima para lectura cómoda */
+      margin: 0 auto;
+    }
+
+    .letter-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--purple-royal);
+      margin-bottom: 0.75rem;
+    }
+
+    .letter-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 5vw, 3rem);
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--text-plum);
+      margin: 0 0 0.5rem 0;
+    }
+
+    .letter-recipient {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.35rem, 3.2vw, 1.7rem);
+      color: var(--purple-royal);
+      margin: 0 0 1.75rem 0;
+      font-weight: 500;
+    }
+
+    .editorial-divider {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin: 1.5rem 0 2rem;
+    }
+
+    .editorial-divider::before,
+    .editorial-divider::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.55), transparent);
+    }
+
+    /* Cuerpo de la carta: legibilidad máxima */
+    .letter-body {
+      font-family: var(--font-sans);
+      font-size: clamp(1.02rem, 2.2vw, 1.1rem);
+      line-height: 1.82;
+      color: var(--text-plum);
+      font-weight: 400;
+    }
+
+    .letter-body p {
+      margin: 0 0 1.35rem 0;
+    }
+
+    .letter-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Destacado poético central */
+    .letter-highlight {
+      margin: 2rem 0;
+      padding: 1.25rem 1.5rem;
+      background-color: var(--surface-ivory-tint);
+      border-left: 3px solid var(--purple-royal);
+      border-radius: 0 14px 14px 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.2rem, 2.8vw, 1.42rem);
+      line-height: 1.55;
+      color: var(--purple-deep);
+    }
+
+    /* Firma */
+    .letter-footer {
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(196, 181, 253, 0.4);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      text-align: right;
+    }
+
+    .letter-closing {
+      font-size: 0.95rem;
+      color: var(--text-plum-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .letter-signature {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.65rem, 3.8vw, 2.1rem);
+      font-weight: 600;
+      color: var(--purple-deep);
+      margin: 0;
+    }
+
+    .letter-date {
+      font-size: 0.82rem;
+      color: var(--text-plum-muted);
+      margin-top: 0.35rem;
+      letter-spacing: 0.04em;
+    }
+
+    /* Barra de acciones discretas debajo de la carta */
+    .letter-actions {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.25rem;
+      border-radius: 9999px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s var(--ease-editorial);
+      border: 1px solid transparent;
+    }
+
+    .btn-pill-secondary {
+      background: rgba(255, 253, 251, 0.85);
+      color: var(--purple-deep);
+      border-color: rgba(196, 181, 253, 0.8);
+      box-shadow: 0 2px 8px rgba(76, 29, 149, 0.06);
+    }
+
+    .btn-pill-secondary:hover {
+      background: #FFFFFF;
+      border-color: var(--purple-royal);
+      transform: translateY(-1px);
+    }
+
+    .btn-pill-primary {
+      background: var(--purple-royal);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(109, 40, 217, 0.28);
+    }
+
+    .btn-pill-primary:hover {
+      background: var(--purple-deep);
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       5. MODAL DE PERSONALIZACIÓN (Para editar nombres y mensaje)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(35, 25, 52, 0.55);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-panel {
+      background: var(--surface-ivory);
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 22px;
+      padding: 1.75rem;
+      box-shadow: 0 25px 50px -12px rgba(26, 9, 54, 0.35);
+      border: 1px solid var(--lilac-soft);
+      transform: translateY(16px);
+      transition: transform 0.35s var(--ease-editorial);
+    }
+
+    .modal-backdrop.is-open .modal-panel {
+      transform: translateY(0);
+    }
+
+    .form-field {
+      margin-bottom: 1rem;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--purple-deep);
+      margin-bottom: 0.35rem;
+    }
+
+    .form-field input,
+    .form-field textarea {
+      width: 100%;
+      padding: 0.65rem 0.9rem;
+      border-radius: 12px;
+      border: 1px solid #D8CCF5;
+      background: #FFFFFF;
+      color: var(--text-plum);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-field input:focus,
+    .form-field textarea:focus {
+      outline: none;
+      border-color: var(--purple-royal);
+      box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.15);
+    }
+
+    /* ==========================================================================
+       6. KEYFRAMES & ACCESIBILIDAD (prefers-reduced-motion)
+       ========================================================================== */
+    @keyframes sealPulse {
+      0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+        box-shadow: 0 10px 25px rgba(28, 12, 56, 0.45), 0 0 0 0 rgba(212, 175, 55, 0.45);
+      }
+      50% {
+        transform: translate(-50%, -50%) scale(1.045);
+        box-shadow: 0 14px 28px rgba(28, 12, 56, 0.5), 0 0 0 12px rgba(212, 175, 55, 0);
+      }
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* Animación escalonada de entrada para los párrafos */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.65s var(--ease-editorial), transform 0.65s var(--ease-editorial);
+    }
+
+    .letter-container.is-active .reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .letter-container.is-active .reveal-delay-1 { transition-delay: 0.12s; }
+    .letter-container.is-active .reveal-delay-2 { transition-delay: 0.24s; }
+    .letter-container.is-active .reveal-delay-3 { transition-delay: 0.36s; }
+    .letter-container.is-active .reveal-delay-4 { transition-delay: 0.48s; }
+    .letter-container.is-active .reveal-delay-5 { transition-delay: 0.60s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+    /* Marco tipo Polaroid con lirios y detalles dorados */
+    .polaroid-section {
+      position: relative;
+      margin: 28px auto 30px;
+      max-width: 280px;
+      padding: 12px 12px 38px;
+      background: #ffffff;
+      border-radius: 4px;
+      border: 1px solid rgba(201, 162, 77, 0.5);
+      box-shadow: 0 14px 30px rgba(45, 27, 78, 0.15), 0 3px 8px rgba(0, 0, 0, 0.06);
+      transform: rotate(-1.5deg);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .polaroid-section:hover {
+      transform: rotate(0deg) translateY(-3px);
+      box-shadow: 0 18px 36px rgba(45, 27, 78, 0.2);
+    }
+
+    .polaroid-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: linear-gradient(135deg, #f3ecfa 0%, #e4d4f5 100%);
+      overflow: hidden;
+      border: 1px solid rgba(107, 44, 145, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .polaroid-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .polaroid-placeholder {
+      text-align: center;
+      padding: 14px;
+      color: var(--purple-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.85rem;
+      line-height: 1.45;
+    }
+
+    .polaroid-caption {
+      margin-top: 10px;
+      text-align: center;
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.55rem;
+      color: #3b185c;
+      line-height: 1.1;
+    }
+
+    .polaroid-lily {
+      position: absolute;
+      width: 54px;
+      height: 54px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .polaroid-lily.top-right {
+      top: -18px;
+      right: -18px;
+    }
+
+    .polaroid-lily.bottom-left {
+      bottom: -14px;
+      left: -18px;
+      transform: rotate(180deg);
+    }
+
+    .quote-box {
+      margin: 24px 0;
+      padding: 16px 20px;
+      border-left: 3px solid var(--gold);
+      background: linear-gradient(90deg, rgba(157, 101, 201, 0.08), transparent);
+      font-style: italic;
+      color: #3b1d5e;
+    }
+
+    .signature-block {
+      margin-top: 28px;
+      text-align: right;
+    }
+
+    .signature-name {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.2rem;
+      color: var(--purple-main);
+      line-height: 1.1;
+    }
+
+    .signature-meta {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .replay-row {
+      max-width: 58ch;
+      margin: 28px auto 0;
+      padding-top: 18px;
+      border-top: 1px solid rgba(107, 44, 145, 0.12);
+      display: flex;
+      justify-content: center;
+    }
+
+    .btn-replay {
+      background: transparent;
+      border: 1px solid rgba(107, 44, 145, 0.35);
+      color: var(--purple-main);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .btn-replay:hover {
+      background: var(--purple-main);
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Canvas para pétalos de lirio morados y destellos dorados -->
+  <canvas id="petals-canvas" aria-hidden="true"></canvas>
+
+  <main class="stage-wrapper">
+
+    <!-- ======================================================================
+         FASE 1: EL SOBRE CON LIRIOS Y SELLO DE LACRE
+         ====================================================================== -->
+    <section id="envelope-scene" class="envelope-scene" aria-label="Sobre de carta de cumpleaños">
+
+      <!-- Ramo delicado de lirios morados coronando el sobre -->
+      <svg class="envelope-botanical-top" viewBox="0 0 220 115" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="lilyPetalMain" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#DDD6FE" />
+            <stop offset="48%" stop-color="#8B5CF6" />
+            <stop offset="100%" stop-color="#4C1D95" />
+          </linearGradient>
+          <linearGradient id="lilyPetalSoft" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#EDE9FE" />
+            <stop offset="60%" stop-color="#A78BFA" />
+            <stop offset="100%" stop-color="#6D28D9" />
+          </linearGradient>
+          <linearGradient id="stemGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#6B8E78" />
+            <stop offset="100%" stop-color="#436150" />
+          </linearGradient>
+        </defs>
+
+        <!-- Tallos y hojas estilizadas -->
+        <path d="M110 105 C110 80, 108 62, 110 42" stroke="url(#stemGrad)" stroke-width="2.5" stroke-linecap="round" />
+        <path d="M108 98 C88 85, 74 75, 58 68" stroke="url(#stemGrad)" stroke-width="2" stroke-linecap="round" />
+        <path d="M112 98 C132 85, 146 75, 162 68" stroke="url(#stemGrad)" stroke-width="2" stroke-linecap="round" />
+        <path d="M98 96 C76 94, 62 84, 54 74 C70 76, 86 84, 98 96 Z" fill="#5D7E6A" opacity="0.85" />
+        <path d="M122 96 C144 94, 158 84, 166 74 C150 76, 134 84, 122 96 Z" fill="#5D7E6A" opacity="0.85" />
+
+        <!-- Lirio Izquierdo -->
+        <g transform="translate(55, 62) rotate(-28)">
+          <path d="M0 0 C-14 -16, -12 -36, 0 -46 C12 -36, 14 -16, 0 0 Z" fill="url(#lilyPetalSoft)" />
+          <path d="M0 0 C-24 -8, -36 -22, -34 -34 C-18 -30, -8 -18, 0 0 Z" fill="url(#lilyPetalMain)" />
+          <path d="M0 0 C24 -8, 36 -22, 34 -34 C18 -30, 8 -18, 0 0 Z" fill="url(#lilyPetalMain)" />
+          <path d="M0 -4 L-6 -24 M0 -4 L0 -28 M0 -4 L6 -24" stroke="#FDE68A" stroke-width="1.2" stroke-linecap="round" />
+          <circle cx="-6" cy="-25" r="1.8" fill="#D4AF37" />
+          <circle cx="0" cy="-29" r="1.8" fill="#D4AF37" />
+          <circle cx="6" cy="-25" r="1.8" fill="#D4AF37" />
+        </g>
+
+        <!-- Lirio Derecho -->
+        <g transform="translate(165, 62) rotate(28)">
+          <path d="M0 0 C-14 -16, -12 -36, 0 -46 C12 -36, 14 -16, 0 0 Z" fill="url(#lilyPetalSoft)" />
+          <path d="M0 0 C-24 -8, -36 -22, -34 -34 C-18 -30, -8 -18, 0 0 Z" fill="url(#lilyPetalMain)" />
+          <path d="M0 0 C24 -8, 36 -22, 34 -34 C18 -30, 8 -18, 0 0 Z" fill="url(#lilyPetalMain)" />
+          <path d="M0 -4 L-6 -24 M0 -4 L0 -28 M0 -4 L6 -24" stroke="#FDE68A" stroke-width="1.2" stroke-linecap="round" />
+          <circle cx="-6" cy="-25" r="1.8" fill="#D4AF37" />
+          <circle cx="0" cy="-29" r="1.8" fill="#D4AF37" />
+          <circle cx="6" cy="-25" r="1.8" fill="#D4AF37" />
+        </g>
+
+        <!-- Lirio Central Principal (6 pétalos característicos) -->
+        <g transform="translate(110, 56)">
+          <!-- Pétalos posteriores -->
+          <path d="M0 0 C-28 -12, -44 -32, -40 -48 C-20 -42, -8 -24, 0 0 Z" fill="url(#lilyPetalMain)" />
+          <path d="M0 0 C28 -12, 44 -32, 40 -48 C20 -42, 8 -24, 0 0 Z" fill="url(#lilyPetalMain)" />
+          <path d="M0 0 C-18 14, -36 16, -44 6 C-32 -6, -16 -6, 0 0 Z" fill="url(#lilyPetalMain)" opacity="0.9" />
+          <path d="M0 0 C18 14, 36 16, 44 6 C32 -6, 16 -6, 0 0 Z" fill="url(#lilyPetalMain)" opacity="0.9" />
+          <!-- Pétalos frontales -->
+          <path d="M0 2 C-16 -20, -14 -44, 0 -56 C14 -44, 16 -20, 0 2 Z" fill="url(#lilyPetalSoft)" />
+          <path d="M0 0 C-10 16, -6 28, 0 34 C6 28, 10 16, 0 0 Z" fill="url(#lilyPetalSoft)" />
+          <!-- Nervadura y estambres dorados -->
+          <path d="M0 -2 L0 -42" stroke="#F5F3FF" stroke-width="1.2" opacity="0.7" />
+          <path d="M0 -4 C-5 -18, -9 -26, -11 -32" stroke="#FDE68A" stroke-width="1.3" stroke-linecap="round" />
+          <path d="M0 -4 C0 -20, 0 -28, 0 -35" stroke="#FDE68A" stroke-width="1.3" stroke-linecap="round" />
+          <path d="M0 -4 C5 -18, 9 -26, 11 -32" stroke="#FDE68A" stroke-width="1.3" stroke-linecap="round" />
+          <ellipse cx="-11" cy="-33" rx="2.6" ry="1.5" transform="rotate(-25 -11 -33)" fill="#D4AF37" />
+          <ellipse cx="0" cy="-36" rx="2.6" ry="1.5" fill="#D4AF37" />
+          <ellipse cx="11" cy="-33" rx="2.6" ry="1.5" transform="rotate(25 11 -33)" fill="#D4AF37" />
+        </g>
+      </svg>
+
+      <!-- Cuerpo del Sobre Interactivo -->
+      <div id="envelope-box" class="envelope-box" role="button" tabindex="0" aria-label="Abrir carta de cumpleaños">
+        <div class="envelope-texture"></div>
+
+        <!-- Tarjeta interior que asoma -->
+        <div class="envelope-peek-card">
+          <span>Para ti, en tu día...</span>
+        </div>
+
+        <!-- Bolsillo frontal del sobre -->
+        <svg class="envelope-pocket" viewBox="0 0 400 262" preserveAspectRatio="none" aria-hidden="true">
+          <!-- Pliegue izquierdo -->
+          <polygon points="0,0 205,142 0,262" fill="#541DA8" />
+          <!-- Pliegue derecho -->
+          <polygon points="400,0 195,142 400,262" fill="#4D199B" />
+          <!-- Pliegue inferior con ribete sutil -->
+          <polygon points="0,262 200,126 400,262" fill="#6324C4" />
+          <polyline points="0,262 200,126 400,262" fill="none" stroke="rgba(212, 175, 55, 0.32)" stroke-width="1.5" />
+        </svg>
+
+        <!-- Solapa superior que gira al abrir -->
+        <svg class="envelope-flap" viewBox="0 0 400 165" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,0 L400,0 L212,152 C205,158 195,158 188,152 Z" fill="#6D28D9" />
+          <path d="M0,0 L200,155 L400,0" fill="none" stroke="rgba(212, 175, 55, 0.42)" stroke-width="1.5" />
+        </svg>
+
+        <!-- Sello de Lacre Dorado con Emblema de Lirio -->
+        <button id="wax-seal-btn" type="button" class="wax-seal-btn" aria-label="Tocar el sello de lacre para abrir la carta">
+          <svg width="42" height="42" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Emblema grabado de lirio en relieve -->
+            <path d="M24 8 C19 16, 19 24, 24 30 C29 24, 29 16, 24 8 Z" fill="#78560D" opacity="0.85" />
+            <path d="M24 28 C16 23, 10 17, 11 11 C17 13, 21 19, 24 28 Z" fill="#78560D" opacity="0.78" />
+            <path d="M24 28 C32 23, 38 17, 37 11 C31 13, 27 19, 24 28 Z" fill="#78560D" opacity="0.78" />
+            <path d="M24 29 C18 31, 14 35, 15 39 C19 38, 22 34, 24 29 Z" fill="#78560D" opacity="0.72" />
+            <path d="M24 29 C30 31, 34 35, 33 39 C29 38, 26 34, 24 29 Z" fill="#78560D" opacity="0.72" />
+            <circle cx="24" cy="28" r="2.2" fill="#FFFBEB" opacity="0.8" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Indicación editorial -->
+      <div class="envelope-prompt">
+        <p>Toca el sello para abrir tu carta</p>
+        <span>Feliz Cumpleaños 28 </span>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         FASE 2: CARTA DE CUMPLEAÑOS DESPLEGADA
+         ====================================================================== -->
+    <article id="letter-container" class="letter-container" aria-label="Carta de cumpleaños">
+      <div class="stationery-card">
+        <div class="stationery-inner-frame" aria-hidden="true"></div>
+
+        <!-- Ilustración de lirio en esquina superior derecha -->
+        <svg class="corner-lily-top-right" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="cornerLilyGrad1" x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.32" />
+              <stop offset="65%" stop-color="#C4B5FD" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="#EDE9FE" stop-opacity="0.1" />
+            </linearGradient>
+            <linearGradient id="cornerLilyGrad2" x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#5B21B6" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="#DDD6FE" stop-opacity="0.15" />
+            </linearGradient>
+          </defs>
+          <!-- Hojas suaves -->
+          <path d="M185 15 C140 20, 105 42, 82 72 C112 58, 148 42, 185 15 Z" fill="#86A392" opacity="0.24" />
+          <path d="M190 35 C165 75, 152 115, 148 152 C168 118, 182 78, 190 35 Z" fill="#86A392" opacity="0.22" />
+          <!-- Pétalos de lirio -->
+          <g transform="translate(152, 48) rotate(-135)">
+            <path d="M0 0 C-22 -28, -20 -64, 0 -82 C20 -64, 22 -28, 0 0 Z" fill="url(#cornerLilyGrad1)" />
+            <path d="M0 0 C-40 -16, -64 -44, -58 -68 C-30 -60, -12 -34, 0 0 Z" fill="url(#cornerLilyGrad2)" />
+            <path d="M0 0 C40 -16, 64 -44, 58 -68 C30 -60, 12 -34, 0 0 Z" fill="url(#cornerLilyGrad2)" />
+            <path d="M0 0 C-26 20, -52 24, -64 10 C-46 -8, -22 -8, 0 0 Z" fill="url(#cornerLilyGrad1)" />
+            <path d="M0 0 C26 20, 52 24, 64 10 C46 -8, 22 -8, 0 0 Z" fill="url(#cornerLilyGrad1)" />
+            <!-- Estambres dorados delicados -->
+            <path d="M0 -6 C-8 -28, -14 -42, -18 -52" stroke="#D4AF37" stroke-width="1.3" opacity="0.65" />
+            <path d="M0 -6 C0 -32, 0 -46, 0 -58" stroke="#D4AF37" stroke-width="1.3" opacity="0.65" />
+            <path d="M0 -6 C8 -28, 14 -42, 18 -52" stroke="#D4AF37" stroke-width="1.3" opacity="0.65" />
+            <circle cx="-18" cy="-53" r="2.4" fill="#D4AF37" opacity="0.75" />
+            <circle cx="0" cy="-59" r="2.4" fill="#D4AF37" opacity="0.75" />
+            <circle cx="18" cy="-53" r="2.4" fill="#D4AF37" opacity="0.75" />
+          </g>
+        </svg>
+
+        <!-- Ilustración de lirio en esquina inferior izquierda -->
+        <svg class="corner-lily-bottom-left" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M185 15 C140 20, 105 42, 82 72 C112 58, 148 42, 185 15 Z" fill="#86A392" opacity="0.22" />
+          <g transform="translate(152, 48) rotate(-135)">
+            <path d="M0 0 C-22 -28, -20 -64, 0 -82 C20 -64, 22 -28, 0 0 Z" fill="url(#cornerLilyGrad1)" />
+            <path d="M0 0 C-40 -16, -64 -44, -58 -68 C-30 -60, -12 -34, 0 0 Z" fill="url(#cornerLilyGrad2)" />
+            <path d="M0 0 C40 -16, 64 -44, 58 -68 C30 -60, 12 -34, 0 0 Z" fill="url(#cornerLilyGrad2)" />
+            <circle cx="-16" cy="-48" r="2" fill="#D4AF37" opacity="0.65" />
+            <circle cx="0" cy="-54" r="2" fill="#D4AF37" opacity="0.65" />
+            <circle cx="16" cy="-48" r="2" fill="#D4AF37" opacity="0.65" />
+          </g>
+        </svg>
+
+        <!-- Contenido Textual de la Carta -->
+        <div class="letter-content">
+          <header class="reveal-item reveal-delay-1">
+            
+            <div class="letter-kicker">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
+              </svg>
+              <span>Feliz Cumpleaños</span>
+            </div>
+            <h1 id="display-title" class="letter-title">Para la mujer más bonita</h1>
+            <p id="display-recipient" class="letter-recipient">Buenos días Mi Amor,</p>
+          </header>
+
+          <div class="editorial-divider reveal-item reveal-delay-2" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M12 3C9.5 7.5 9.5 12 12 15.5C14.5 12 14.5 7.5 12 3Z" fill="#8B5CF6" />
+              <path d="M12 14.5C7.5 12 4.5 8.5 5 5C8.5 6 10.5 9.5 12 14.5Z" fill="#C4B5FD" />
+              <path d="M12 14.5C16.5 12 19.5 8.5 19 5C15.5 6 13.5 9.5 12 14.5Z" fill="#C4B5FD" />
+              <circle cx="12" cy="15.5" r="1.5" fill="#D4AF37" />
+            </svg>
+          </div>
+
+          <div id="display-body" class="letter-body reveal-item reveal-delay-3">
+            <p>
+              Hoy celebro mucho más que un año nuevo en tu vida; celebro la suerte inmensa de tenerte a mi lado y compartir muchos momentos felices y tristes. A tu lado también he aprendido a amar de una manera más consciente y más tuya: entendiendo lo que necesitas, cuidando los detalles y queriéndote como mereces. Contigo he moldeado mi carácter; antes solía encerrarme, esquivar las conversaciones difíciles o guardar silencio cuando algo dolía, en vez de buscar juntos un camino. Hoy sigo creciendo cada día para estar más presente, hablar con el corazón y construir soluciones juntos.
+            </p>
+            <!-- Marco Polaroid con foto fija -->
+            <figure class="polaroid-section">
+              <svg class="polaroid-lily top-right" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <path d="M32 6C36 18 46 24 58 24C46 28 40 38 40 50C34 38 24 34 12 34C24 28 28 18 32 6Z" fill="#9D65C9" fill-opacity="0.9" />
+                <path d="M32 14C34 22 40 26 48 26C40 29 36 35 36 43C32 35 26 32 18 32C26 28 29 22 32 14Z" fill="#E6D5F7" />
+                <circle cx="33" cy="29" r="3" fill="#C9A24D" />
+              </svg>
+
+              <div class="polaroid-frame">
+                <img
+                  src="foto/AmorMio.jpg"
+                  alt="Nosotros juntos"
+                  onload="this.nextElementSibling.style.display='none'"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"
+                />
+                <div class="polaroid-placeholder">
+                  Sube tu imagen como <strong>foto.jpg</strong> junto a este archivo para verla aquí.
+                </div>
+              </div>
+
+              <figcaption class="polaroid-caption">Fotito Juntos</figcaption>
+
+              <svg class="polaroid-lily bottom-left" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <path d="M32 6C36 18 46 24 58 24C46 28 40 38 40 50C34 38 24 34 12 34C24 28 28 18 32 6Z" fill="#9D65C9" fill-opacity="0.9" />
+                <circle cx="33" cy="29" r="3" fill="#C9A24D" />
+              </svg>
+            </figure>
+            <p>
+              Pensé en los lirios mientras escribía estas líneas porque, al igual que estas flores, tienes esa hermosura natural que no necesita mucho esfuerzo para destacar, eres inteligente y tierna como a mi me gusta ♡.
+            </p>
+
+            <blockquote id="display-quote" class="letter-highlight">
+              “Que este nuevo año sea más de alegría y poca tristeza, tenemos algo bonito planeado para nuestro futuro y espero con ansias pasar el resto de mi vida a tu lado.”
+            </blockquote>
+
+            <p>
+              Deseo que todos tus sueños sigan floreciendo con la misma luz con la que tú miras el mundo. Gracias por tu ternura, por tu compañía y por ser mi lugar favorito. Quizá este año no lo pasemos juntos este día tan especial para ti, pero aun nos quedan muchos años juntos, te extraño un montón y el Cooper también, te amamos y te queremos mucho ♡.
+            </p>
+          </div>
+
+          <footer class="letter-footer reveal-item reveal-delay-4">
+            <span class="letter-closing">Con todo mi amor,</span>
+            <p id="display-signature" class="letter-signature">Tuyo siempre</p>
+            <span id="display-date" class="letter-date">En tu día especial</span>
+          </footer>
+        </div>
+      </div>
+
+      <!-- Controles discretos para el usuario -->
+      <div class="letter-actions reveal-item reveal-delay-5">
+        <button id="btn-close-envelope" type="button" class="btn-pill btn-pill-secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          </svg>
+          <span>Cerrar sobre</span>
+        </button>
+
+        <button id="btn-open-editor" type="button" class="btn-pill btn-pill-primary">
+          
+          
+        </button>
+      </div>
+    </article>
+
+  </main>
+
+  <!-- ========================================================================
+       MODAL PARA PERSONALIZAR EL MENSAJE EN VIVO
+       ======================================================================== -->
+  <div id="editor-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <div class="flex items-center justify-between mb-4">
+        <h2 id="modal-title" style="font-family: var(--font-serif); font-size: 1.65rem; font-weight: 600; color: var(--purple-deep); margin: 0;">
+          Personalizar dedicatoria
+        </h2>
+        <button id="btn-close-modal" type="button" aria-label="Cerrar ventana" class="p-2 rounded-full hover:bg-purple-100 text-purple-900 transition">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="customizer-form">
+        <div class="form-field">
+          <label for="input-title">Título principal</label>
+          <input type="text" id="input-title" value="Para la mujer que ilumina mis días" />
+        </div>
+
+        <div class="form-field">
+          <label for="input-recipient">Saludo / Nombre de ella</label>
+          <input type="text" id="input-recipient" value="Querida Mi Amor," />
+        </div>
+
+        <div class="form-field">
+          <label for="input-p1">Primer párrafo</label>
+          <textarea id="input-p1" rows="3">Hoy celebro mucho más que un año nuevo en tu vida; celebro la suerte inmensa de caminar a tu lado, de escuchar tu risa y de ver cómo transformas lo cotidiano en algo extraordinario con tu sola presencia.</textarea>
+        </div>
+
+        <div class="form-field">
+          <label for="input-p2">Segundo párrafo (Detalle de los lirios)</label>
+          <textarea id="input-p2" rows="3">Pensé en los lirios mientras escribía estas líneas porque, al igual que ellos, tienes una elegancia natural que no necesita esfuerzo para destacar, una fuerza serena y una calidez que llena cada espacio que habitas.</textarea>
+        </div>
+
+        <div class="form-field">
+          <label for="input-quote">Frase destacada</label>
+          <textarea id="input-quote" rows="2">“Que este nuevo año te regale tantos motivos para sonreír como los que tú me das cada día desde que llegaste a mi vida.”</textarea>
+        </div>
+
+        <div class="form-field">
+          <label for="input-p3">Párrafo de cierre</label>
+          <textarea id="input-p3" rows="3">Deseo que todos tus sueños sigan floreciendo con la misma luz con la que tú miras el mundo. Gracias por tu ternura, por tu compañía y por ser mi lugar favorito. Hoy y siempre, estoy aquí para celebrarte y quererte.</textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="form-field">
+            <label for="input-signature">Tu firma</label>
+            <input type="text" id="input-signature" value="Tuyo siempre" />
+          </div>
+          <div class="form-field">
+            <label for="input-date">Fecha o lugar</label>
+            <input type="text" id="input-date" value="En tu día especial" />
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 mt-4 pt-3 border-t border-purple-100">
+          <button type="button" id="btn-cancel-modal" class="btn-pill btn-pill-secondary">Cancelar</button>
+          <button type="submit" class="btn-pill btn-pill-primary">Guardar cambios</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT: INTERACCIÓN DEL SOBRE, PARTÍCULAS Y PERSONALIZACIÓN
+       ======================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Referencias del DOM
+      const envelopeScene = document.getElementById('envelope-scene');
+      const envelopeBox = document.getElementById('envelope-box');
+      const waxSealBtn = document.getElementById('wax-seal-btn');
+      const letterContainer = document.getElementById('letter-container');
+      const btnCloseEnvelope = document.getElementById('btn-close-envelope');
+
+      // Referencias del modal de edición
+      const editorModal = document.getElementById('editor-modal');
+      const btnOpenEditor = document.getElementById('btn-open-editor');
+      const btnCloseModal = document.getElementById('btn-close-modal');
+      const btnCancelModal = document.getElementById('btn-cancel-modal');
+      const customizerForm = document.getElementById('customizer-form');
+
+      let isLetterOpen = false;
+      let petalBurstActive = false;
+
+      /* ----------------------------------------------------------------------
+         1. TRANSICIÓN DE APERTURA Y CIERRE DEL SOBRE
+         ---------------------------------------------------------------------- */
+      function openLetter() {
+        if (isLetterOpen) return;
+        isLetterOpen = true;
+
+        // Activar animación de solapa y tarjeta interior
+        envelopeBox.classList.add('is-opening');
+
+        // Lanzar ráfaga sutil de pétalos morados y destellos dorados
+        triggerPetalBurst();
+
+        // Transicionar suavemente hacia la vista de lectura de la carta
+        setTimeout(() => {
+          envelopeScene.classList.add('is-hidden');
+          letterContainer.classList.add('is-visible');
+
+          // Forzar reflow para disparar la transición CSS de entrada
+          void letterContainer.offsetWidth;
+          letterContainer.classList.add('is-active');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }, 780);
+      }
+
+      function closeLetter() {
+        if (!isLetterOpen) return;
+        isLetterOpen = false;
+
+        letterContainer.classList.remove('is-active');
+
+        setTimeout(() => {
+          letterContainer.classList.remove('is-visible');
+          envelopeScene.classList.remove('is-hidden');
+
+          // Cerrar la solapa tras mostrar el sobre
+          setTimeout(() => {
+            envelopeBox.classList.remove('is-opening');
+          }, 120);
+        }, 450);
+      }
+
+      // Eventos táctiles y de clic en el sobre y el sello
+      envelopeBox.addEventListener('click', openLetter);
+      waxSealBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openLetter();
+      });
+
+      envelopeBox.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openLetter();
+        }
+      });
+
+      btnCloseEnvelope.addEventListener('click', closeLetter);
+
+      /* ----------------------------------------------------------------------
+         2. PERSONALIZACIÓN EN VIVO DE LA CARTA
+         ---------------------------------------------------------------------- */
+      function openModal() {
+        editorModal.classList.add('is-open');
+      }
+
+      function closeModal() {
+        editorModal.classList.remove('is-open');
+      }
+
+      btnOpenEditor.addEventListener('click', openModal);
+      btnCloseModal.addEventListener('click', closeModal);
+      btnCancelModal.addEventListener('click', closeModal);
+
+      editorModal.addEventListener('click', (e) => {
+        if (e.target === editorModal) closeModal();
+      });
+
+      customizerForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const title = document.getElementById('input-title').value.trim();
+        const recipient = document.getElementById('input-recipient').value.trim();
+        const p1 = document.getElementById('input-p1').value.trim();
+        const p2 = document.getElementById('input-p2').value.trim();
+        const quote = document.getElementById('input-quote').value.trim();
+        const p3 = document.getElementById('input-p3').value.trim();
+        const signature = document.getElementById('input-signature').value.trim();
+        const date = document.getElementById('input-date').value.trim();
+
+        if (title) document.getElementById('display-title').textContent = title;
+        if (recipient) document.getElementById('display-recipient').textContent = recipient;
+        if (signature) document.getElementById('display-signature').textContent = signature;
+        if (date) document.getElementById('display-date').textContent = date;
+
+        const bodyContainer = document.getElementById('display-body');
+        bodyContainer.innerHTML = '';
+
+        if (p1) {
+          const elP1 = document.createElement('p');
+          elP1.textContent = p1;
+          bodyContainer.appendChild(elP1);
+        }
+        if (p2) {
+          const elP2 = document.createElement('p');
+          elP2.textContent = p2;
+          bodyContainer.appendChild(elP2);
+        }
+        if (quote) {
+          const elQuote = document.createElement('blockquote');
+          elQuote.className = 'letter-highlight';
+          elQuote.textContent = quote;
+          bodyContainer.appendChild(elQuote);
+        }
+        if (p3) {
+          const elP3 = document.createElement('p');
+          elP3.textContent = p3;
+          bodyContainer.appendChild(elP3);
+        }
+
+        closeModal();
+      });
+
+      /* ----------------------------------------------------------------------
+         3. SISTEMA DE PARTÍCULAS SUAVES (Pétalos de lirio lila y destellos)
+         ---------------------------------------------------------------------- */
+      const canvas = document.getElementById('petals-canvas');
+      const ctx = canvas.getContext('2d');
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const petalColors = [
+        'rgba(196, 181, 253, 0.55)', // Lila suave
+        'rgba(167, 139, 250, 0.45)', // Lavanda medio
+        'rgba(139, 92, 246, 0.35)',  // Violeta translúcido
+        'rgba(212, 175, 55, 0.42)'   // Destello dorado champán
+      ];
+
+      class LilyPetal {
+        constructor(isBurst = false) {
+          this.reset(isBurst);
+        }
+
+        reset(isBurst = false) {
+          if (isBurst) {
+            this.x = width / 2 + (Math.random() - 0.5) * 140;
+            this.y = height / 2 + (Math.random() - 0.5) * 80;
+            this.vx = (Math.random() - 0.5) * 3.2;
+            this.vy = -Math.random() * 2.8 - 0.6;
+            this.gravity = 0.035;
+          } else {
+            this.x = Math.random() * width;
+            this.y = Math.random() * -height;
+            this.vx = (Math.random() - 0.5) * 0.6;
+            this.vy = Math.random() * 0.75 + 0.35;
+            this.gravity = 0;
+          }
+
+          this.isBurst = isBurst;
+          this.size = Math.random() * 7 + 5;
+          this.rotation = Math.random() * Math.PI * 2;
+          this.rotationSpeed = (Math.random() - 0.5) * 0.025;
+          this.swayOffset = Math.random() * Math.PI * 2;
+          this.color = petalColors[Math.floor(Math.random() * petalColors.length)];
+          this.isSparkle = this.color.includes('212, 175, 55');
+          this.life = 1;
+        }
+
+        update(time) {
+          if (this.isBurst) {
+            this.vy += this.gravity;
+            this.x += this.vx;
+            this.y += this.vy;
+            this.life -= 0.008;
+          } else {
+            this.y += this.vy;
+            this.x += this.vx + Math.sin(time * 0.0012 + this.swayOffset) * 0.45;
+            if (this.y > height + 20) {
+              this.reset(false);
+              this.y = -15;
+            }
+          }
+          this.rotation += this.rotationSpeed;
+        }
+
+        draw(ctx) {
+          if (this.life <= 0) return;
+          ctx.save();
+          ctx.translate(this.x, this.y);
+          ctx.rotate(this.rotation);
+          ctx.globalAlpha = Math.max(0, this.life);
+          ctx.fillStyle = this.color;
+
+          if (this.isSparkle) {
+            // Destello dorado en forma de rombo suave
+            ctx.beginPath();
+            ctx.moveTo(0, -this.size * 0.65);
+            ctx.lineTo(this.size * 0.45, 0);
+            ctx.lineTo(0, this.size * 0.65);
+            ctx.lineTo(-this.size * 0.45, 0);
+            ctx.closePath();
+            ctx.fill();
+          } else {
+            // Silueta estilizada de pétalo de lirio
+            ctx.beginPath();
+            ctx.moveTo(0, -this.size);
+            ctx.bezierCurveTo(this.size * 0.75, -this.size * 0.4, this.size * 0.65, this.size * 0.6, 0, this.size);
+            ctx.bezierCurveTo(-this.size * 0.65, this.size * 0.6, -this.size * 0.75, -this.size * 0.4, 0, -this.size);
+            ctx.fill();
+          }
+
+          ctx.restore();
+        }
+      }
+
+      // Cantidad moderada de partículas para no distraer la lectura
+      const ambientPetals = prefersReducedMotion
+        ? []
+        : Array.from({ length: 22 }, () => new LilyPetal(false));
+      let burstPetals = [];
+
+      function triggerPetalBurst() {
+        if (prefersReducedMotion || petalBurstActive) return;
+        petalBurstActive = true;
+        burstPetals = Array.from({ length: 28 }, () => new LilyPetal(true));
+        setTimeout(() => {
+          petalBurstActive = false;
+        }, 2500);
+      }
+
+      function animatePetals(time) {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < ambientPetals.length; i++) {
+          ambientPetals[i].update(time);
+          ambientPetals[i].draw(ctx);
+        }
+
+        if (burstPetals.length > 0) {
+          burstPetals = burstPetals.filter((p) => p.life > 0);
+          for (let i = 0; i < burstPetals.length; i++) {
+            burstPetals[i].update(time);
+            burstPetals[i].draw(ctx);
+          }
+        }
+
+        requestAnimationFrame(animatePetals);
+      }
+
+      if (!prefersReducedMotion) {
+        requestAnimationFrame(animatePetals);
+      }
+    });
+  </script>
+</body>
+</html>
